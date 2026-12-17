@@ -1,0 +1,38 @@
+# ===== 密钥与本地配置（绝对不能提交）=====
+.env
+*.env
+**/.env
+**/*.env
+!**/.env.example
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+**/.venv/
+venv/
+**/venv/
+.pytest_cache/
+**/.pytest_cache/
+dist/
+build/
+
+# ===== 运行时数据 =====
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+
+# ===== 操作系统与编辑器 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

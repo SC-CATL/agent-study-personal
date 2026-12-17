@@ -1,0 +1,37 @@
+name: Validate course
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent-study
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agent-study/requirements.txt
+
+      - name: Install course dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install pytest
+
+      - name: Run repository checks
+        run: python -m pytest
+
+      - name: Rebuild static lessons
+        run: python build_html.py --all
+
+      - name: Verify generated pages are current
+        run: git diff --exit-code -- 'chapter_*/*.html' index.html
